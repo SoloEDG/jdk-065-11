@@ -1,0 +1,143 @@
+/* 公差装配工作站（边缘面板扩展） */
+.tolerance-panel .panel-body{padding:12px 12px 14px;display:grid;gap:11px}
+.tol-body .readings{margin:0}
+.tol-body .readings dd{font-size:17px}
+
+.tol-verdict{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:#f1f7f5}
+.tol-verdict.feasible{border-color:#8fc0b4;background:#eaf4f1}
+.tol-verdict.conflict{border-color:#e0a39c;background:#fbeeec}
+.tol-verdict-dot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none;background:#2e8b74;box-shadow:0 0 0 3px #2e8b7422}
+.tol-verdict.conflict .tol-verdict-dot{background:#d2453b;box-shadow:0 0 0 3px #d2453b22}
+.tol-verdict strong{font-size:12px;letter-spacing:.03em;color:#214b43;display:block}
+.tol-verdict.conflict strong{color:#9c2f27}
+.tol-verdict p{margin:4px 0 0;font-size:10px;line-height:1.65;color:#4b6570}
+.tol-problems{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.tol-problems li{font-size:10px;line-height:1.6;color:#8a332b;background:#fbeeec;border-left:3px solid #d2453b;border-radius:0 4px 4px 0;padding:6px 8px}
+
+.tol-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tol-modes button{min-height:34px;padding:6px 2px;font-size:10.5px;border-radius:4px}
+.tol-modes button.chosen{background:#e4eff1;border-color:#548997;color:#1d5661;font-weight:700}
+.tol-hint{margin:0;font-size:10px;line-height:1.6;color:var(--muted)}
+
+.tol-body details{margin:0;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.tol-body summary{padding:9px 10px;font-size:11.5px;font-weight:700;color:#294858;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.tol-body summary::-webkit-details-marker{display:none}
+.tol-body summary::before{content:"▸";font-size:10px;color:var(--teal);transition:transform .15s;margin-right:6px}
+.tol-body details[open] summary::before{transform:rotate(90deg)}
+.tol-body details[open] summary{border-bottom:1px solid var(--line);background:#f3f7f8}
+.tol-body details > *:not(summary){margin-left:10px;margin-right:10px}
+.tol-body details > .tol-batches,.tol-body details > .tol-alloc-cards{margin-top:10px}
+.tol-body details > .tol-global-fields{margin-top:8px}
+.tol-body details > .tol-sub{margin-top:10px}
+.tol-body details > .tol-note:last-child{margin-bottom:10px}
+
+.tol-batches{display:grid;gap:8px}
+.tol-batch{border:1px solid #dde7eb;border-radius:5px;padding:8px;background:#fafcfc}
+.tol-batch-head{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.tol-batch-head strong{font-size:10.5px;flex:1;letter-spacing:.02em}
+.tol-batch-head small{font:9px var(--mono);color:var(--muted)}
+.tol-kind-dot{width:9px;height:9px;border-radius:2px;display:inline-block;flex:none}
+.tol-kind-dot.slender{background:#e7a263}
+.tol-kind-dot.broad{background:#3a929d}
+.tol-num-grid{display:grid;grid-template-columns:1fr;gap:6px}
+.tol-num{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;font-size:10px;color:#4b6572;margin:0}
+.tol-num-input{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:3px;background:#fff;overflow:hidden}
+.tol-num-input input{width:58px;min-height:30px;border:0;padding:3px 4px 3px 7px;font:11px var(--mono);color:#294858;background:transparent;outline:none}
+.tol-num-input input:focus{box-shadow:inset 0 0 0 2px #19788855}
+.tol-num-input em{font-style:normal;font:9px var(--mono);color:var(--muted);padding-right:7px}
+.tol-global-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tol-global-fields .tol-num{grid-template-columns:1fr;gap:3px}
+.tol-global-fields .tol-num-input{width:100%}
+.tol-global-fields .tol-num-input input{width:100%}
+.tol-alloc-line{margin-top:7px;font-size:9px;color:var(--muted);display:grid;gap:3px}
+.tol-alloc-line code{font:9px/1.5 var(--mono);color:#3d5a67;background:#eef4f5;border-radius:3px;padding:4px 5px;word-break:break-all}
+.tol-note{font-size:9.5px;line-height:1.7;color:var(--muted);margin:8px 0 0}
+
+.tol-alloc-cards{display:grid;gap:7px}
+.tol-alloc-card{border:1px solid #dde7eb;border-radius:5px;padding:8px;background:#fafcfc;display:grid;gap:6px}
+.tol-alloc-title{display:flex;align-items:center;gap:6px;font-size:10px;color:#4b6572}
+.tol-alloc-title > span:last-child{margin-left:auto;font:9.5px var(--mono)}
+.tol-alloc-title .ok{color:#2e8b74}
+.tol-alloc-title .warn{color:#c06a1f;font-weight:700}
+.tol-muted{color:var(--muted)}
+.tol-util-bar{height:5px;border-radius:3px;background:#e2ebed;overflow:hidden}
+.tol-util-bar i{display:block;height:100%;background:linear-gradient(90deg,#548997,#2e8b74);border-radius:3px;transition:width .25s}
+.tol-util-bar.ang i{background:linear-gradient(90deg,#7fa6ad,#3a929d)}
+
+.tol-sub{font-size:11px;font-weight:700;letter-spacing:.03em;color:#294858;margin:10px 0 7px;display:flex;align-items:center;gap:7px}
+.tol-section-head{margin-top:2px}
+.tol-count{font:10px var(--mono);min-width:18px;height:18px;display:grid;place-items:center;border-radius:9px;padding:0 5px}
+.tol-count.bad{background:#f6dcd8;color:#9c2f27}
+.tol-count.good{background:#dcefe9;color:#216b57}
+.tol-budget-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tol-budget-row{display:grid;grid-template-columns:20px 52px 1fr 52px;align-items:center;gap:6px;font-size:9.5px}
+.tol-budget-row em{font-style:normal;font:9px var(--mono);text-align:right;color:#4b6572}
+.tol-budget-track{height:6px;border-radius:3px;background:#e6eef0;overflow:hidden}
+.tol-budget-track i{display:block;height:100%;border-radius:3px;transition:width .25s}
+.tol-badge{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 9px var(--mono);color:#fff;flex:none}
+.tol-badge.ok{background:#548997}
+.tol-badge.tight{background:#d98a2b}
+.tol-badge.conflict{background:#d2453b}
+.tol-okline{font-size:10px;line-height:1.7;color:#2e8b74;background:#eaf4f1;border-radius:5px;padding:7px 9px;margin:0}
+
+.tol-ring-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.tol-ring-item{border:1px solid #e6c9c4;border-radius:6px;padding:8px;background:#fdf3f2}
+.tol-ring-item.tight{border-color:#ecd3b4;background:#fdf8f0}
+.tol-ring-item.focused{outline:2px solid #197888;outline-offset:1px}
+.tol-ring-head{display:flex;align-items:center;gap:7px;width:100%;border:0;background:transparent;padding:0;min-height:0;text-align:left;cursor:pointer}
+.tol-ring-head:hover{background:transparent}
+.tol-ring-title{font-size:10.5px;font-weight:700;color:#5a2f2a;flex:1}
+.tol-ring-item.tight .tol-ring-title{color:#6b4a1c}
+.tol-ring-gap{font:9.5px var(--mono);color:#b03a30;font-style:normal;white-space:nowrap}
+.tol-ring-item.tight .tol-ring-gap{color:#b06a1c}
+.tol-ring-reason{margin:6px 0 0;font-size:9.5px;line-height:1.6;color:#8a4a42}
+.tol-ring-meta{display:flex;justify-content:space-between;gap:6px;margin:6px 0;font:9px var(--mono);color:var(--muted)}
+.tol-ring-actions{display:flex;gap:5px;flex-wrap:wrap}
+.tol-ring-actions button{flex:1;min-width:0;min-height:30px;padding:5px 4px;font-size:9.5px;border-radius:4px}
+
+.tol-pad-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tol-pad-list li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;border:1px solid #e3d3b8;border-radius:5px;padding:5px 7px;background:#fdf8ef}
+.tol-pad-list li.active{outline:2px solid #197888;outline-offset:0}
+.tol-pad-select{display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:0;min-height:28px;text-align:left;font-size:10px;color:#5c4419;cursor:pointer;flex-wrap:wrap}
+.tol-pad-select em{font-style:normal;font:9px var(--mono);color:#a06a1f;width:100%;padding-left:14px}
+.tol-pad-dash{width:16px;height:0;border-top:3px dashed #c2762b;flex:none}
+.tol-pad-cap{display:inline-flex;align-items:center;gap:2px;font:9px var(--mono);color:var(--muted)}
+.tol-pad-cap input{width:46px;min-height:28px;border:1px solid var(--line);border-radius:3px;padding:2px 4px;font:10px var(--mono);background:#fff}
+.tol-icon-btn{width:26px;min-height:28px;padding:0;font-size:14px;line-height:1;color:#9c2f27;border-color:#e0b7b1;background:#fff}
+.tol-seam-assign{margin-top:9px;display:grid;gap:7px}
+.tol-seam-assign p{margin:0;font-size:10px;line-height:1.7;color:#4b6572}
+.tol-seam-assign .full{min-height:36px;font-size:11px}
+
+.tol-lock-actions{display:flex;gap:6px;margin-bottom:8px}
+.tol-lock-actions button{flex:1;min-height:32px;padding:6px;font-size:10px}
+.tol-lock-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.tol-lock-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;font:9.5px var(--mono);color:#3d5a67;border:1px solid #dde7eb;border-radius:4px;padding:4px 7px;background:#fafcfc}
+.tol-lock-list button{min-height:26px;padding:2px 8px;font-size:10px}
+
+.tol-queue{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.tol-queue li button{display:grid;grid-template-columns:22px 1fr;grid-template-rows:auto auto;gap:2px 7px;width:100%;border:1px solid #dde7eb;border-radius:5px;background:#fff;padding:6px 8px;text-align:left;min-height:0;cursor:pointer}
+.tol-queue li button:hover{background:#eef5f6}
+.tol-queue li button.active{border-color:#548997;background:#e4eff1;box-shadow:inset 0 0 0 1px #548997}
+.tol-chip{grid-row:1/3;width:22px;height:22px;border-radius:4px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;align-self:center}
+.tol-chip.slender{background:#d08a45}
+.tol-chip.broad{background:#3a929d}
+.tol-qid{font:10px var(--mono);color:#294858;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tol-qreason{grid-column:2;font-size:9.5px;color:var(--muted);line-height:1.4}
+
+.tol-measure{border:1px solid #b9d2dc;border-radius:6px;padding:9px;background:#f2f8fa;display:grid;gap:8px}
+.tol-measure .tol-sub{margin:0;color:#1d5661}
+.tol-edge-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tol-edge-chips button{min-height:44px;padding:5px 2px;display:grid;gap:2px;justify-items:center;font-size:10px;border-radius:4px}
+.tol-edge-chips button small{font:9px var(--mono);color:var(--muted)}
+.tol-edge-chips button.chosen{background:#e4eff1;border-color:#548997;font-weight:700;color:#1d5661}
+.tol-measure-row{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:end}
+.tol-measure-row .tol-num{grid-template-columns:1fr;gap:3px}
+.tol-measure-row .tol-num-input{width:100%}
+.tol-measure-row .tol-num-input input{width:100%}
+.tol-save-measure{min-height:38px;padding:7px 10px;font-size:10.5px;white-space:nowrap}
+.tol-clear-measure{padding:4px 0;min-height:28px;text-align:left;color:#9c2f27}
+.tol-marks-check{padding-top:2px}
+
+@media (max-width:1100px){
+  .tol-num-grid{grid-template-columns:1fr}
+}
